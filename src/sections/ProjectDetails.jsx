@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight, ArrowRight } from "lucide-react";
-import projectsData from "../data/projectsData.js";
+import projectsData from "../data/ProjectsData.js";
 import "./ProjectDetails.css";
 
 function ProjectDetails() {

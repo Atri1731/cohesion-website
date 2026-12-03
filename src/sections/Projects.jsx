@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import "./Projects.css";
-import projectsData from "../data/projectsData.js";
+import projectsData from "../data/ProjectsData.js";
 
 function Projects() {
   return (
