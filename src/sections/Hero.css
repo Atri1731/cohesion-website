@@ -1,0 +1,806 @@
+
+/* =========================================
+   COHESION PORTFOLIO - HERO SECTION
+   Clean stylesheet
+========================================= */
+
+.hero-section {
+  position: relative;
+  width: 100%;
+  min-height: 780px;
+  height: calc(100vh - 90px);
+  max-height: 900px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #f4f4f4;
+}
+
+/* =========================================
+   CENTERED INTRODUCTION
+========================================= */
+
+.hero-intro {
+  position: absolute;
+  top: 28px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  z-index: 6;
+}
+
+.hero-intro h2 {
+  margin: 0;
+  color: #080808;
+  font-size: clamp(36px, 3.5vw, 52px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -2px;
+}
+
+.hero-intro h2 span {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+}
+
+.hero-intro p {
+  margin: 15px 0 0;
+  color: #555;
+  font-size: 21px;
+}
+
+/* =========================================
+   INFINITE HORIZONTAL MARQUEE
+========================================= */
+
+.hero-marquee {
+  position: absolute;
+  top: 40%;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  transform: translateY(-50%);
+  z-index: 1;
+  pointer-events: none;
+  
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  animation: heroMarquee 40s linear infinite;
+}
+
+
+.marquee-track span {
+  flex-shrink: 0;
+  padding-right: 45px;
+  color: #050505;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(150px, 25vw, 275px);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.095em;
+}
+
+
+@keyframes heroMarquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Rotating subtitle */
+.hero-role {
+  height: 35px;
+  position: relative;
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-role p {
+  position: absolute;
+  margin: 0;
+  font-size: 21px;
+  color: #555;
+  font-weight: 400;
+}
+
+@media (max-width: 600px) {
+  .marquee-track span {
+    font-size: 30vw;
+  }
+
+  .hero-role p {
+    font-size: 17px;
+  }
+}
+
+
+/* =========================================
+   CENTER PROFILE IMAGE
+========================================= */
+
+.profile-area {
+  position: absolute;
+  top: 145px;
+  left: 50%;
+  margin-left: -150px;
+  width: 300px;
+  height: 310px;
+  z-index: 4;
+  overflow: visible;
+}
+
+.profile-circle {
+  position: absolute;
+  inset: 0;
+  background: #6665ff;
+  border-radius: 48px;
+  z-index: 1;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+}
+
+.profile-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 48px;
+  z-index: 2;
+}
+
+/* =========================================
+   FLOATING 3D IMAGE OBJECTS
+========================================= */
+
+.floating-shapes {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.shape {
+  position: absolute;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 12px rgba(0, 0, 0, 0.08));
+}
+
+/* Orange pyramid */
+
+/* BIGGER FLOATING 3D SHAPES */
+
+.shape-orange {
+  width: 210px;
+  height: 210px;
+  top: 45px;
+  left: 20%;
+}
+
+.shape-purple {
+  width: 195px;
+  height: 195px;
+  top: 285px;
+  left: 17%;
+}
+
+.shape-blue {
+  width: 220px;
+  height: 220px;
+  top: 490px;
+  left: 21%;
+}
+
+.shape-turquoise {
+  width: 220px;
+  height: 220px;
+  top: 30px;
+  right: 19%;
+}
+
+.shape-green {
+  width: 195px;
+  height: 195px;
+  top: 290px;
+  right: 16%;
+}
+
+.shape-yellow {
+  width: 220px;
+  height: 220px;
+  top: 490px;
+  right: 19%;
+}
+
+
+/* =========================================
+   CLIENT AVATARS
+========================================= */
+
+.hero-clients {
+  position: absolute;
+  top: 475px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  z-index: 6;
+  white-space: nowrap;
+}
+
+.avatar-group {
+  display: flex;
+  align-items: center;
+}
+
+.avatar-group img {
+  width: 37px;
+  height: 37px;
+  object-fit: cover;
+  border: 3px solid white;
+  border-radius: 50%;
+  margin-left: -9px;
+}
+
+.avatar-group img:first-child {
+  margin-left: 0;
+}
+
+.hero-clients p {
+  margin: 0;
+  color: #555;
+  font-size: 15px;
+}
+
+.hero-clients strong {
+  color: #111;
+}
+
+/* =========================================
+   CTA BUTTONS
+========================================= */
+
+.hero-cta {
+  position: absolute;
+  top: 535px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  z-index: 6;
+  white-space: nowrap;
+}
+
+.hero-primary-button,
+.hero-secondary-button {
+  min-height: 50px;
+  padding: 0 23px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  border-radius: 40px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.hero-primary-button {
+  color: white;
+  background: #ff4b0b;
+}
+
+.hero-primary-button:hover {
+  background: #111;
+  transform: translateY(-3px);
+}
+
+.hero-secondary-button {
+  color: #111;
+  background: white;
+  border: 1px solid #ededed;
+}
+
+.hero-secondary-button:hover {
+  color: white;
+  background: #111;
+}
+
+/* =========================================
+   BOTTOM INFORMATION
+========================================= */
+
+.hero-bottom {
+  position: absolute;
+  bottom: 20px;
+  left: 4%;
+  right: 4%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 7;
+}
+
+.hero-bottom span,
+.hero-bottom a {
+  color: #555;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+.hero-bottom a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 1024px) {
+  .shape-orange {
+    left: 8%;
+    width: 145px;
+  }
+
+  .shape-purple {
+    left: 7%;
+    width: 140px;
+  }
+
+  .shape-blue {
+    left: 8%;
+    width: 155px;
+  }
+
+  .shape-turquoise {
+    right: 8%;
+    width: 150px;
+  }
+
+  .shape-green {
+    right: 7%;
+    width: 140px;
+  }
+
+  .shape-yellow {
+    right: 8%;
+    width: 155px;
+  }
+
+  .marquee-track span {
+    font-size: 19vw;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
+  .hero-section {
+    height: 760px;
+    min-height: 760px;
+    max-height: none;
+  }
+
+  .hero-intro {
+    top: 30px;
+  }
+
+  .hero-intro h2 {
+    font-size: 35px;
+  }
+
+  .hero-intro p {
+    font-size: 16px;
+    margin-top: 9px;
+  }
+
+  .profile-area {
+    top: 165px;
+    width: 225px;
+    height: 255px;
+    margin-left: -112.5px;
+  }
+
+  .profile-circle,
+  .profile-image {
+    border-radius: 38px;
+  }
+
+  .hero-marquee {
+    top: 43%;
+  }
+
+  .marquee-track span {
+    font-size: 27vw;
+    padding-right: 25px;
+  }
+
+  /* Smaller floating objects */
+
+  .shape-orange {
+    top: 120px;
+    left: -20px;
+    width: 95px;
+    height: 95px;
+  }
+
+  .shape-purple {
+    top: 340px;
+    left: -25px;
+    width: 90px;
+    height: 90px;
+  }
+
+  .shape-blue {
+    top: 535px;
+    left: -20px;
+    width: 105px;
+    height: 105px;
+  }
+
+  .shape-turquoise {
+    top: 120px;
+    right: -20px;
+    width: 95px;
+    height: 95px;
+  }
+
+  .shape-green {
+    top: 340px;
+    right: -25px;
+    width: 90px;
+    height: 90px;
+  }
+
+  .shape-yellow {
+    top: 535px;
+    right: -20px;
+    width: 105px;
+    height: 105px;
+  }
+
+  .hero-clients {
+    top: 440px;
+  }
+
+  .hero-cta {
+    top: 500px;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .hero-primary-button,
+  .hero-secondary-button {
+    width: 220px;
+    min-height: 46px;
+  }
+
+  .hero-bottom {
+    bottom: 15px;
+    left: 15px;
+    right: 15px;
+  }
+
+  .hero-bottom span:first-child {
+    display: none;
+  }
+
+  .hero-bottom span,
+  .hero-bottom a {
+    font-size: 9px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+
+
+
+/* ===================================
+   3D PROFILE FLIP ANIMATION
+=================================== */
+
+.profile-area {
+  perspective: 1200px;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.profile-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.2, 0.75, 0.3, 1);
+}
+
+.profile-area:hover .profile-card-inner {
+  transform: rotateY(180deg);
+}
+
+/* FRONT AND BACK */
+
+.profile-card-front,
+.profile-card-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 48px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* FRONT */
+
+.profile-card-front {
+  background: #6665ff;
+  transform: rotateY(0deg);
+}
+
+.profile-card-front .profile-circle {
+  position: absolute;
+  inset: 0;
+  background: #6665ff;
+}
+
+.profile-card-front .profile-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 48px;
+}
+
+/* HOVER HINT */
+
+.profile-hover-hint {
+  position: absolute;
+  bottom: 14px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  opacity: 0;
+  z-index: 3;
+  transition: opacity 0.3s ease;
+}
+
+.profile-area:hover .profile-hover-hint {
+  opacity: 1;
+}
+
+/* BACK SIDE */
+
+.profile-card-back {
+  background: #6665ff;
+  color: white;
+  transform: rotateY(180deg);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  padding: 25px;
+  box-sizing: border-box;
+}
+
+.back-star {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
+.profile-card-back h3 {
+  font-size: 30px;
+  margin: 0 0 12px;
+  font-weight: 700;
+}
+
+.profile-card-back p {
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0 0 20px;
+  color: rgba(255,255,255,0.9);
+}
+
+.back-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+}
+
+.back-tags span {
+  padding: 7px 10px;
+  border: 1px solid rgba(255,255,255,0.5);
+  border-radius: 30px;
+  font-size: 10px;
+}
+
+.back-footer {
+  margin-top: 23px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .profile-card-front,
+  .profile-card-back {
+    border-radius: 38px;
+  }
+
+  .profile-card-front .profile-image {
+    border-radius: 38px;
+  }
+
+  .profile-card-back h3 {
+    font-size: 24px;
+  }
+
+  .profile-card-back p {
+    font-size: 13px;
+  }
+}
+
+
+
+/* White rotating scroll card */
+
+.scroll-card {
+  background: #fff !important;
+  border-radius: 48px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+
+.scroll-circle {
+  position: relative;
+  width: 220px;
+  height: 220px;
+}
+
+.scroll-text-svg {
+  width: 100%;
+  height: 100%;
+  animation: rotateScrollText 15s linear infinite;
+}
+
+.scroll-circle-text {
+  fill: #111;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: .5px;
+}
+
+.scroll-arrow {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #111;
+  pointer-events: none;
+}
+
+@keyframes rotateScrollText {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .scroll-circle {
+    width: 190px;
+    height: 190px;
+  }
+}
+
+
+@media (max-width: 900px) {
+  .profile-area {
+    width: 280px;
+    height: 290px;
+  }
+
+  .profile-card-front,
+  .profile-card-back {
+    border-radius: 40px;
+  }
+
+  .scroll-circle {
+    width: 190px;
+    height: 190px;
+  }
+}
+
+
+/* =================================
+   RESPONSIVE HERO PROFILE SIZING
+================================= */
+
+/* Tablet and smaller laptops */
+@media (max-width: 900px) {
+  .profile-area {
+    width: 290px !important;
+    height: 300px !important;
+  }
+
+  .profile-card-front,
+  .profile-card-back {
+    border-radius: 40px;
+  }
+
+  .profile-card-front .profile-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .scroll-circle {
+    width: 190px;
+    height: 190px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .profile-area {
+    width: 250px !important;
+    height: 270px !important;
+  }
+
+  .profile-card-front,
+  .profile-card-back {
+    border-radius: 35px;
+  }
+
+  .scroll-circle {
+    width: 170px;
+    height: 170px;
+  }
+}
