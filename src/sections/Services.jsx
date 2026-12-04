@@ -1,5 +1,4 @@
-
-import { motion } from "framer-motion";
+import {motion} from "framer-motion";
 import "./Services.css";
 
 const services = [
@@ -8,7 +7,8 @@ const services = [
     title: "Website Design & Development",
     description:
       "Transform your vision into a reality. This service encompasses crafting beautiful and user-friendly websites that not only captivate visitors but also guide them towards specific actions, whether it's making a purchase, signing up for a newsletter, or contacting you. Our process involves understanding your target audience, designing intuitive user experiences, and developing visually stunning and functional websites.",
-    image:"https://framerusercontent.com/images/nSf6ya4FcQ5iCpFIBAboozmlgzA.png?height=1024&width=1024",
+    image:
+      "https://framerusercontent.com/images/nSf6ya4FcQ5iCpFIBAboozmlgzA.png?height=1024&width=1024",
   },
   {
     number: "02",
@@ -16,7 +16,7 @@ const services = [
     description:
       "Landing pages are laser-focused on specific marketing goals. I design high-impact landing pages that grab attention, communicate your value proposition clearly, and seamlessly convert visitors into leads or paying customers. From compelling headlines to captivating visuals and clear calls to action, every element has a purpose.",
     image:
-     "https://framerusercontent.com/images/3YQ5k1hZdNkPRgquxbSfEunCE.png?height=1024&width=1024",
+      "https://framerusercontent.com/images/3YQ5k1hZdNkPRgquxbSfEunCE.png?height=1024&width=1024",
   },
   {
     number: "03",
@@ -100,50 +100,55 @@ const services = [
   },
 ];
 
-function ServiceItem({ service, index }) {
+function ServiceItem({service, index}) {
   return (
     <motion.article
-      className={`service-item ${
-        service.image ? "has-image" : "service-featured"
-      }`}
-      initial={{ opacity: 0, y: 35 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.65, delay: 0.05 }}
+      className="service-item"
+      initial={{opacity: 0, y: 35}}
+      whileInView={{opacity: 1, y: 0}}
+      viewport={{once: true, amount: 0.15}}
+      transition={{duration: 0.7}}
     >
-      <div className="service-copy">
+      {/* LEFT: Number and title */}
+      <div className="service-left">
         <span className="service-number">{service.number}</span>
 
         <h3>{service.title}</h3>
-
-        <p>{service.description}</p>
       </div>
 
-      {service.image && (
-        <motion.div
-          className="service-art"
-          initial={{ opacity: 0, scale: 0.8, rotate: -8 }}
-          whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{
-            duration: 0.8,
-            delay: 0.15,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-        >
-          <motion.img
-            src={service.image}
-            alt=""
-            loading="lazy"
-            animate={{ y: [0, -12, 0], rotate: [0, 3, 0] }}
+      {/* RIGHT: Description and image */}
+      <div className="service-right">
+        <p>{service.description}</p>
+
+        {service.image && (
+          <motion.div
+            className="service-art"
+            initial={{opacity: 0, scale: 0.8, rotate: -8}}
+            whileInView={{opacity: 1, scale: 1, rotate: 0}}
+            viewport={{once: true, amount: 0.2}}
             transition={{
-              duration: 5 + (index % 3),
-              repeat: Infinity,
-              ease: "easeInOut",
+              duration: 0.8,
+              delay: 0.15,
+              ease: [0.22, 1, 0.36, 1],
             }}
-          />
-        </motion.div>
-      )}
+          >
+            <motion.img
+              src={service.image}
+              alt=""
+              loading="lazy"
+              animate={{
+                y: [0, -12, 0],
+                rotate: [0, 3, 0],
+              }}
+              transition={{
+                duration: 5 + (index % 3),
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+            />
+          </motion.div>
+        )}
+      </div>
     </motion.article>
   );
 }
@@ -154,26 +159,22 @@ export default function Services() {
       <div className="services-container">
         <motion.div
           className="services-heading"
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          initial={{opacity: 0, y: 25}}
+          whileInView={{opacity: 1, y: 0}}
+          viewport={{once: true}}
+          transition={{duration: 0.6}}
         >
           <span className="services-eyebrow">WHAT I CAN DO</span>
           <h2>Services</h2>
           <p>
-            Thoughtful design and development solutions to bring
-            your digital ideas to life.
+            Thoughtful design and development solutions to bring your digital
+            ideas to life.
           </p>
         </motion.div>
 
         <div className="services-list">
           {services.map((service, index) => (
-            <ServiceItem
-              key={service.number}
-              service={service}
-              index={index}
-            />
+            <ServiceItem key={service.number} service={service} index={index} />
           ))}
         </div>
 
