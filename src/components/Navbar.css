@@ -48,7 +48,7 @@
 
 .nav-links a:hover,
 .nav-links a.active {
-  color: #171717;
+  color: #bf0a0a;
   background: #f1f1eb;
 }
 
@@ -67,7 +67,7 @@
 }
 
 .signup-button:hover {
-  background: #a7ef64;
+  background:  #ff4b0b;
   color: #171717;
   transform: translateY(-2px);
 }
@@ -123,5 +123,32 @@ top: calc(100% + 5px);
 
   .signup-button {
     padding: 11px 17px;
+  }
+}
+
+
+/* Active navigation indicator */
+
+.nav-links a {
+  position: relative;
+  transition:
+    color 0.3s ease,
+    background 0.3s ease;
+}
+
+.nav-links a.active {
+  color: #171717;
+  background: #f1f1eb;
+}
+
+/* Smooth section navigation */
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
